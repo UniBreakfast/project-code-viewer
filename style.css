@@ -1,0 +1,257 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 300px;
+    flex-shrink: 0;
+    background: #252526;
+    border-right: 1px solid #3e3e42;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #3e3e42;
+}
+
+.search {
+    padding: 12px;
+    border-bottom: 1px solid #3e3e42;
+}
+
+.search input {
+    width: 100%;
+    padding: 8px 12px;
+    background: #3c3c3c;
+    border: 1px solid #464647;
+    border-radius: 4px;
+    color: #d4d4d4;
+    font-size: 13px;
+}
+
+.search input:focus {
+    outline: none;
+    border-color: #007acc;
+}
+
+#file-list {
+    flex: 1;
+    list-style: none;
+    overflow-y: auto;
+}
+
+.file-item {
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    border-bottom: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.file-item:hover {
+    background: #2a2d2e;
+}
+
+.file-item.active {
+    background: #094771;
+    border-color: #007acc;
+}
+
+.file-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-icon {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.tabs {
+    display: flex;
+    background: #2d2d30;
+    border-bottom: 1px solid #3e3e42;
+    min-height: 35px;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: #2d2d30;
+    border-right: 1px solid #3e3e42;
+    cursor: pointer;
+    font-size: 13px;
+    gap: 8px;
+    max-width: 200px;
+}
+
+.tab:hover {
+    background: #1e1e1e;
+}
+
+.tab.active {
+    background: #1e1e1e;
+}
+
+.tab-close {
+    margin-left: auto;
+    padding: 2px 4px;
+    border-radius: 2px;
+    opacity: 0.7;
+}
+
+.tab-close:hover {
+    background: #e81123;
+    opacity: 1;
+}
+
+.editor {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+}
+
+.welcome h1 {
+    font-size: 24px;
+    margin-bottom: 16px;
+    opacity: 0.8;
+}
+
+.welcome p {
+    opacity: 0.6;
+}
+
+.code-container {
+    display: flex;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+.line-numbers {
+    background: #1e1e1e;
+    color: #858585;
+    padding: 16px 8px;
+    text-align: right;
+    user-select: none;
+    border-right: 1px solid #3e3e42;
+    min-width: 50px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.line-numbers div {
+    height: 21px; /* Match line height of code */
+}
+
+.code-content {
+    flex: 1;
+    overflow: auto;
+    width: 0;
+}
+
+.code-content pre {
+    margin: 0;
+    padding: 16px;
+    white-space: pre;
+    width: max-content;
+    min-width: 100%;
+}
+
+.code-content code {
+    display: block;
+    white-space: pre;
+}
+
+.binary-file {
+    padding: 32px;
+    text-align: center;
+}
+
+.binary-file h3 {
+    margin-bottom: 16px;
+    color: #f48771;
+}
+
+.binary-file p {
+    opacity: 0.7;
+}
+
+/* Prism overrides */
+pre[class*="language-"] {
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+code[class*="language-"] {
+    background: transparent !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #424242;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4f4f4f;
+}

@@ -2,6 +2,8 @@
   "index.html",
   "style.css",
   "script.js",
+  "prism.js",
+  "prism.css",
   "files.json",
   "README.md"
 ]
